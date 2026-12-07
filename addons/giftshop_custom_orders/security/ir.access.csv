@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_giftshop_custom_order_salesman,custom.gift.order.salesman,giftshop.custom.order,sales_team.group_sale_salesman,cru,
+access_giftshop_custom_order_sale_manager,custom.gift.order.sale.manager,giftshop.custom.order,sales_team.group_sale_manager,crud,
+access_giftshop_custom_order_pos_user,custom.gift.order.pos.user,giftshop.custom.order,point_of_sale.group_pos_user,cru,
+access_giftshop_custom_order_pos_manager,custom.gift.order.pos.manager,giftshop.custom.order,point_of_sale.group_pos_manager,crud,
+access_giftshop_custom_order_company,custom.gift.order.company,giftshop.custom.order,,crud,"[('company_id', 'in', company_ids)]"

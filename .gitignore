@@ -1,0 +1,24 @@
+# Local secrets
+.env
+.env.local
+!.env.example
+doc.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# Odoo runtime files, if they ever appear on the host
+*.log
+filestore/
+sessions/
+
+# Editor and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

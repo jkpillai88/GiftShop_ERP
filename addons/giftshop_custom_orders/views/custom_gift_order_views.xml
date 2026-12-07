@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_giftshop_custom_order_list" model="ir.ui.view">
+        <field name="name">giftshop.custom.order.list</field>
+        <field name="model">giftshop.custom.order</field>
+        <field name="arch" type="xml">
+            <list string="Custom Gift Orders">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="occasion"/>
+                <field name="required_date"/>
+                <field name="state"
+                    widget="badge"
+                    decoration-info="state == 'draft'"
+                    decoration-warning="state in ('confirmed', 'in_progress')"
+                    decoration-success="state in ('ready', 'delivered')"
+                    decoration-muted="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_giftshop_custom_order_form" model="ir.ui.view">
+        <field name="name">giftshop.custom.order.form</field>
+        <field name="model">giftshop.custom.order</field>
+        <field name="arch" type="xml">
+            <form string="Custom Gift Order">
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm"
+                        class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_start" type="object" string="Start"
+                        class="btn-primary" invisible="state != 'confirmed'"/>
+                    <button name="action_ready" type="object" string="Mark Ready"
+                        class="btn-primary" invisible="state != 'in_progress'"/>
+                    <button name="action_deliver" type="object" string="Deliver"
+                        class="btn-primary" invisible="state != 'ready'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                        invisible="state in ('delivered', 'cancelled')"/>
+                    <button name="action_draft" type="object" string="Reset to Draft"
+                        invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar"
+                        statusbar_visible="draft,confirmed,in_progress,ready,delivered"
+                        options="{'clickable': false}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Customer">
+                            <field name="partner_id"/>
+                            <field name="occasion"/>
+                            <field name="required_date"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Recipient">
+                            <field name="recipient_name"/>
+                            <field name="recipient_phone" widget="phone"/>
+                            <field name="sale_order_id"
+                                domain="[('partner_id', '=', partner_id), ('company_id', '=', company_id)]"/>
+                        </group>
+                    </group>
+                    <group string="Gift">
+                        <field name="gift_message" placeholder="Message to print on the gift"/>
+                        <field name="customization_details" placeholder="Colors, text, size, and other instructions"/>
+                    </group>
+                    <group string="Internal">
+                        <field name="notes" placeholder="Staff notes. Not printed for the customer."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_giftshop_custom_order_search" model="ir.ui.view">
+        <field name="name">giftshop.custom.order.search</field>
+        <field name="model">giftshop.custom.order</field>
+        <field name="arch" type="xml">
+            <search string="Custom Gift Orders">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="recipient_name"/>
+                <field name="occasion"/>
+                <filter name="filter_draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="filter_open" string="Open"
+                    domain="[('state', 'in', ('confirmed', 'in_progress', 'ready'))]"/>
+                <separator/>
+                <filter name="group_occasion" string="Occasion" context="{'group_by': 'occasion'}"/>
+                <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_giftshop_custom_order" model="ir.actions.act_window">
+        <field name="name">Custom Gift Orders</field>
+        <field name="res_model">giftshop.custom.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_giftshop_custom_order_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a custom gift order
+            </p>
+            <p>
+                Record the customer, recipient, occasion, and the message to print on the gift.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_giftshop_custom_order"
+        name="Custom Gift Orders"
+        parent="sale.sale_menu_root"
+        action="action_giftshop_custom_order"
+        sequence="15"
+        groups="sales_team.group_sale_salesman,point_of_sale.group_pos_user"/>
+</odoo>
