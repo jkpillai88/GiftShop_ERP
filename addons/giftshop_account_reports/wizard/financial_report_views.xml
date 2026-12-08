@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_giftshop_account_report_wizard_form" model="ir.ui.view">
+        <field name="name">giftshop.account.report.wizard.form</field>
+        <field name="model">giftshop.account.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Financial Statement">
+                <header>
+                    <button name="action_view" type="object" string="View" class="btn-primary"/>
+                    <button name="action_print" type="object" string="Print"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="report_type"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="date_from" invisible="report_type == 'balance_sheet'" required="report_type != 'balance_sheet'"/>
+                            <field name="date_to"/>
+                            <field name="account_id" invisible="report_type != 'general_ledger'" required="report_type == 'general_ledger'"/>
+                        </group>
+                    </group>
+                    <p>
+                        Only posted journal items for the selected company are included.
+                        For the balance sheet, End Date is the as-of date. Current year earnings are added so assets equal liabilities and equity.
+                    </p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_giftshop_account_report_line_list" model="ir.ui.view">
+        <field name="name">giftshop.account.report.line.list</field>
+        <field name="model">giftshop.account.report.line</field>
+        <field name="arch" type="xml">
+            <list string="Financial Statement" create="false" edit="false" delete="false"
+                decoration-bf="kind in ('section', 'total')">
+                <field name="sequence" column_invisible="1"/>
+                <field name="kind" column_invisible="1"/>
+                <field name="date" optional="show"/>
+                <field name="move_name" optional="show"/>
+                <field name="partner_name" optional="hide"/>
+                <field name="name"/>
+                <field name="debit"/>
+                <field name="credit"/>
+                <field name="balance"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="company_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_giftshop_trial_balance" model="ir.actions.act_window">
+        <field name="name">Trial Balance</field>
+        <field name="res_model">giftshop.account.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'default_report_type': 'trial_balance'}</field>
+    </record>
+
+    <record id="action_giftshop_general_ledger" model="ir.actions.act_window">
+        <field name="name">General Ledger</field>
+        <field name="res_model">giftshop.account.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'default_report_type': 'general_ledger'}</field>
+    </record>
+
+    <record id="action_giftshop_profit_loss" model="ir.actions.act_window">
+        <field name="name">Profit and Loss</field>
+        <field name="res_model">giftshop.account.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'default_report_type': 'profit_loss'}</field>
+    </record>
+
+    <record id="action_giftshop_balance_sheet" model="ir.actions.act_window">
+        <field name="name">Balance Sheet</field>
+        <field name="res_model">giftshop.account.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'default_report_type': 'balance_sheet'}</field>
+    </record>
+
+    <menuitem id="menu_giftshop_financial_statements"
+        name="Financial Statements"
+        parent="account.menu_finance_reports"
+        sequence="2"
+        groups="account.group_account_readonly,account.group_account_manager"/>
+
+    <menuitem id="menu_giftshop_trial_balance"
+        name="Trial Balance"
+        parent="menu_giftshop_financial_statements"
+        action="action_giftshop_trial_balance"
+        sequence="10"
+        groups="account.group_account_readonly,account.group_account_manager"/>
+
+    <menuitem id="menu_giftshop_general_ledger"
+        name="General Ledger"
+        parent="menu_giftshop_financial_statements"
+        action="action_giftshop_general_ledger"
+        sequence="20"
+        groups="account.group_account_readonly,account.group_account_manager"/>
+
+    <menuitem id="menu_giftshop_profit_loss"
+        name="Profit and Loss"
+        parent="menu_giftshop_financial_statements"
+        action="action_giftshop_profit_loss"
+        sequence="30"
+        groups="account.group_account_readonly,account.group_account_manager"/>
+
+    <menuitem id="menu_giftshop_balance_sheet"
+        name="Balance Sheet"
+        parent="menu_giftshop_financial_statements"
+        action="action_giftshop_balance_sheet"
+        sequence="40"
+        groups="account.group_account_readonly,account.group_account_manager"/>
+</odoo>

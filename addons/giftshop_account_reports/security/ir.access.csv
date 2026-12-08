@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_giftshop_account_report_wizard_readonly,financial.report.wizard.readonly,giftshop.account.report.wizard,account.group_account_readonly,crud,
+access_giftshop_account_report_wizard_manager,financial.report.wizard.manager,giftshop.account.report.wizard,account.group_account_manager,crud,
+access_giftshop_account_report_line_readonly,financial.report.line.readonly,giftshop.account.report.line,account.group_account_readonly,crud,
+access_giftshop_account_report_line_manager,financial.report.line.manager,giftshop.account.report.line,account.group_account_manager,crud,
+access_giftshop_account_report_wizard_company,financial.report.wizard.company,giftshop.account.report.wizard,,crud,"[('company_id', 'in', company_ids)]"
+access_giftshop_account_report_line_company,financial.report.line.company,giftshop.account.report.line,,crud,"[('company_id', 'in', company_ids)]"
