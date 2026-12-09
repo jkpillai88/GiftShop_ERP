@@ -1,6 +1,6 @@
 {
     'name': 'Gift Shop Automatic Barcode',
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.0.1',
     'category': 'Inventory',
     'summary': 'Category-based automatic product barcode generation.',
     'license': 'LGPL-3',
