@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_giftshop_shop" model="ir.ui.view">
+        <field name="name">sale.order.form.giftshop.shop</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/list//field[@name='discount']" position="after">
+                <field name="giftshop_discount_fixed" optional="show" readonly="qty_invoiced &gt; 0"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/form//div[@name='discount']" position="after">
+                <label for="giftshop_discount_fixed"/>
+                <field name="giftshop_discount_fixed" readonly="qty_invoiced &gt; 0"/>
+            </xpath>
+            <xpath expr="//page[@name='other_information']//group[@name='sales_person']" position="inside">
+                <field name="giftshop_commission_amount"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_company_form_giftshop_shop" model="ir.ui.view">
+        <field name="name">res.company.form.giftshop.shop</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Stamp and Signature" name="giftshop_seal">
+                    <group>
+                        <group>
+                            <field name="giftshop_stamp" widget="image"/>
+                            <field name="giftshop_signature" widget="image"/>
+                        </group>
+                        <group>
+                            <field name="giftshop_seal_on_quotation"/>
+                            <field name="giftshop_seal_on_invoice"/>
+                            <field name="giftshop_seal_on_delivery"/>
+                            <field name="giftshop_seal_on_receipt"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

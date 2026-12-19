@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_giftshop_shop" model="ir.ui.view">
+        <field name="name">stock.picking.form.giftshop.shop</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='extra']//group[@name='other_infos']" position="inside">
+                <field name="giftshop_driver_name" readonly="state == 'cancel'"/>
+                <field name="giftshop_driver_phone" readonly="state == 'cancel'"/>
+                <field name="giftshop_vehicle" readonly="state == 'cancel'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
