@@ -1,0 +1,254 @@
+Gift World
+How to use the shop system
+
+This guide is for the shop owner and staff. Follow the steps on the screen. Choose Gift World in the company name at the top before you start.
+
+1. Shipping, customs, and other extra charges
+
+Use this when goods arrive and you paid extra charges such as shipping, customs, or inspection. Those charges are added to the product cost.
+
+Before you start, the shop already has three charge items:
+- Shipping
+- Customs Clearance
+- Inspection
+
+Steps
+
+1. Receive the goods as usual.
+2. Open the receipt and click Validate.
+3. Open Inventory, then Operations, then Landed Costs.
+4. Click New.
+5. Choose the receipt you just validated.
+6. Add the charge. For example, Shipping 50.
+7. Enter the amount.
+8. Click Validate.
+
+The product cost now includes that charge. Later sales use the updated cost.
+
+2. Discount on products
+
+Use this when you give a discount on a quotation, an invoice, or a shop sale.
+
+The discount follows the price. It is not split equally.
+
+Example
+- First product: 10 QAR
+- Second product: 5 QAR
+- Total before discount: 15 QAR
+- Discount: 3 QAR
+- The 10 QAR product gets 2 QAR off
+- The 5 QAR product gets 1 QAR off
+- The customer pays 12 QAR
+
+On a quotation or invoice
+
+1. Open Sales, then Quotations, then New. Or open Invoicing, then a customer invoice, then New.
+2. Choose the customer.
+3. Add the products.
+4. In the totals area, enter the amount in Discount.
+5. Save.
+
+Each product line shows its share of the discount. The printed quotation and invoice also show the discount.
+
+You can also give a discount on one product only:
+- Discount (%) is a percentage on that line.
+- Disc. Amount is a fixed amount on that line.
+
+On the shop register
+
+1. Open the Gift World register.
+2. Add the products.
+3. Click Discount.
+4. Enter the amount, for example 3, and confirm.
+5. Check the total, then take the payment.
+
+3. Staff logins and salesperson
+
+Use this so each sale can be seen by the person who made it.
+
+Create a login for each staff member
+
+1. Open Settings, then Users.
+2. Click New.
+3. Enter the staff name and email.
+4. Give that person the access they need, such as Sales or Point of Sale.
+5. Save and share the login with that person.
+
+On a quotation
+
+1. Open the quotation.
+2. Choose the staff member in Salesperson.
+3. Save.
+
+On the shop register
+
+1. Open the register.
+2. If the screen asks who is selling, choose the staff name.
+3. Continue the sale.
+
+To see sales by person
+
+1. Open Sales, then Reporting, then Sales.
+2. Group the list by Salesperson.
+
+4. Delivery person
+
+Use this when goods are sent to the customer and you need the driver’s details.
+
+1. Open Inventory, then Operations, then Deliveries.
+2. Open the delivery.
+3. Open the Additional Info tab.
+4. Enter Driver Name, Driver Phone, and Vehicle.
+5. Save.
+6. Print the delivery slip.
+
+The driver details print on the delivery slip. They do not print on the customer invoice.
+
+5. Commission, for the owner only
+
+Use this to record a commission on a sale. The customer does not see it.
+
+1. Open the quotation.
+2. Open the Other Info tab.
+3. Enter the amount in Commission.
+4. Save.
+
+Only a sales manager can see Commission. It does not print on the quotation, the invoice, or the shop receipt.
+
+6. Low stock and purchase request
+
+Use this so the shop knows when a product is running low and can order more.
+
+Set the stock levels once
+
+1. Open Inventory, then Products.
+2. Open the product.
+3. Open the Inventory tab.
+4. Set the minimum quantity and the maximum quantity.
+5. Save.
+
+Repeat this for each product you keep in stock.
+
+When stock is low
+
+1. Open Inventory, then Operations, then Replenishment.
+2. The list shows products that are at or below the minimum.
+3. Select the products you want to order.
+4. Create the purchase request.
+5. Open that request, check the supplier and quantity, then confirm the order.
+
+7. Add many products and print barcode stickers
+
+Use this when you want to add many products from an Excel file and print barcode stickers.
+
+The Gifts category already starts barcodes with GIFT. The first product gets GIFT00001, the next gets GIFT00002, and so on.
+
+Prepare the Excel file
+
+Use these column names:
+
+Name, Internal Reference, Product Category, Sales Price, Cost, Product Type, Track Inventory, Barcode
+
+Leave the Barcode column empty. The system fills the barcode when the product is saved.
+
+Example
+- Name: Ceramic Coffee Mug
+- Internal Reference: GIFT-MUG-CERAMIC
+- Product Category: Gifts
+- Sales Price: 25
+- Cost: 6
+- Product Type: Goods
+- Track Inventory: 1
+- Barcode: leave empty
+
+Import the file
+
+1. Open Inventory, then Products.
+2. Click the import option.
+3. Choose the Excel file.
+4. Check the columns match.
+5. Import the products.
+6. Open one product and confirm a barcode such as GIFT00001 is filled in.
+
+Print the stickers
+
+1. Open Inventory, then Products, or Sales, then Products.
+2. Tick the products you want.
+3. Click Print, then Print Labels.
+4. Choose the paper size. 2 x 7 or 4 x 12 fits a normal A4 sheet.
+5. Enter how many stickers you want for each product.
+6. Click Print.
+7. Open the file and print it.
+
+To print one product, open that product and use Print, then Print Labels.
+
+8. Scan a barcode and see the product
+
+Use this to check a product without adding it to a sale. The screen shows the name, product code, barcode, category, sales price, and stock.
+
+From the product list
+
+1. Open Inventory, then Products, then Scan Product.
+   You can also open Sales, then Products, then Scan Product.
+2. Click in Barcode.
+3. Scan the sticker, or type the barcode, for example GIFT00009.
+4. Click Search.
+
+Example
+- Product: Heart Keychain
+- Product code: GIFT-KEY-HEART
+- Barcode: GIFT00009
+- Sales price: 10.00 QR
+- Stock: the quantity currently in the shop
+
+If the barcode is not found, the screen says no product was found. Check the sticker and scan again.
+
+Click Clear to scan another product. This screen does not add the product to a sale.
+
+From the shop register
+
+1. Open the Gift World register.
+2. Click Scan Product.
+3. Scan the sticker, or type the barcode.
+4. Click Search, or press Enter.
+5. Read the name, price, and stock.
+6. Click Close.
+
+This does not add the product to the sale. To sell it, scan it in the normal way or tap the product on the screen.
+
+9. Product profit
+
+Use this to see profit for each product and for the whole shop. Profit is the selling amount after discount, minus the product cost. After shipping and other charges are added to the product cost, later sales use that updated cost.
+
+1. Open Sales, then Reporting, then Product Profit.
+2. Choose the start date and the end date.
+3. Click View.
+
+The list shows each product with:
+- Quantity sold
+- Discount
+- Net sales
+- Cost
+- Profit
+
+The last line, Whole shop, is the total for the selected dates.
+
+Click Print if you want a printed copy.
+
+10. Company stamp and signature
+
+Use this to put the shop stamp and the authorised signature on printouts. The owner chooses where they appear.
+
+1. Open Settings, then Companies.
+2. Open Gift World.
+3. Open the Stamp and Signature tab.
+4. Upload the stamp picture.
+5. Upload the signature picture.
+6. Tick the printouts that should show them:
+   - Quotations
+   - Invoices
+   - Delivery slips
+   - Shop receipts
+7. Save.
+
+The next time you print one of those documents, the stamp and signature appear at the bottom.

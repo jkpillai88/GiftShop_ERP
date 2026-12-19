@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="giftshop_reports.ProductScanPopup">
+        <Dialog size="'md'" title="this.title">
+            <div class="mb-3">
+                <input t-ref="this.input"
+                    class="form-control form-control-lg"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="Scan or type a barcode"
+                    t-model.proxy="this.state.barcode"
+                    t-on-keydown="(ev) => this.onKeydown(ev)"/>
+            </div>
+            <p class="text-muted">This scan shows the product. It does not add the product to the sale.</p>
+            <div t-if="this.state.loading" class="text-muted">Searching...</div>
+            <div t-if="this.state.info and !this.state.info.found" class="alert alert-warning" t-out="this.state.info.message"/>
+            <div t-if="this.state.info and this.state.info.found" class="border rounded p-3">
+                <div class="fs-4 mb-2" t-out="this.state.info.product_name"/>
+                <div class="d-flex justify-content-between"><span>Product Code</span><strong t-out="this.state.info.default_code"/></div>
+                <div class="d-flex justify-content-between"><span>Barcode</span><strong t-out="this.state.info.barcode"/></div>
+                <div class="d-flex justify-content-between"><span>Category</span><strong t-out="this.state.info.category"/></div>
+                <div class="d-flex justify-content-between"><span>Sales Price</span><strong t-out="this.state.info.price_display"/></div>
+                <div class="d-flex justify-content-between"><span>Available Stock</span><strong t-out="this.qtyDisplay(this.state.info)"/></div>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary" t-on-click="() => this.lookup(this.state.barcode)">Search</button>
+                <button class="btn btn-secondary" t-on-click="() => this.props.close()">Close</button>
+            </t>
+        </Dialog>
+    </t>
+    <t t-name="giftshop_reports.ControlButtons" t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+        <xpath expr="//button[@t-if='!this.pos.isSmallProductScreen'][@t-on-click='() => this.pos.clickSaveOrder()']" position="before">
+            <button t-if="!this.props.showRemainingButtons"
+                class="btn btn-secondary btn-lg lh-lg"
+                t-on-click="() => this.clickGiftshopScanProduct()">
+                Scan Product
+            </button>
+        </xpath>
+        <xpath expr="//t[@t-if='this.props.showRemainingButtons']/div" position="inside">
+            <t t-call="point_of_sale.controlButton"
+                icon="'search'"
+                btnText.translate="Scan Product"
+                btnClasses="'btn-secondary '"
+                onClick="() => this.clickGiftshopScanProduct()">
+            </t>
+        </xpath>
+    </t>
+</templates>

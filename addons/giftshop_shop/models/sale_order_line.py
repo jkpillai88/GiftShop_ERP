@@ -11,7 +11,7 @@ class SaleOrderLine(models.Model):
         string='Disc. Amount',
         currency_field='currency_id',
         default=0.0,
-        help='Fixed amount taken off this line after the percentage discount.',
+        help='Share of the order discount, or a fixed amount taken off this line after the percentage discount.',
     )
 
     @api.constrains('giftshop_discount_fixed', 'price_unit', 'product_uom_qty', 'discount')
@@ -80,3 +80,29 @@ class SaleOrderLine(models.Model):
             quantity = line.qty_delivered if line.invoice_policy == 'delivery' else line.product_uom_qty
             fixed_amount = line.giftshop_discount_fixed * (quantity / line.product_uom_qty)
             line.untaxed_amount_to_invoice -= fixed_amount
+
+    def _giftshop_reallocate_order_discount(self):
+        orders = self.mapped('order_id').filtered('giftshop_discount_amount')
+        if orders:
+            orders._giftshop_allocate_discount()
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        lines = super().create(vals_list)
+        if not self.env.context.get('giftshop_skip_discount_allocation'):
+            lines._giftshop_reallocate_order_discount()
+        return lines
+
+    def write(self, vals):
+        result = super().write(vals)
+        watched = {'price_unit', 'product_uom_qty', 'discount', 'product_id', 'display_type'}
+        if not self.env.context.get('giftshop_skip_discount_allocation') and watched.intersection(vals):
+            self._giftshop_reallocate_order_discount()
+        return result
+
+    def unlink(self):
+        orders = self.mapped('order_id')
+        result = super().unlink()
+        if not self.env.context.get('giftshop_skip_discount_allocation'):
+            orders.filtered('giftshop_discount_amount')._giftshop_allocate_discount()
+        return result

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="giftshop_reports.ScanBarcodeField">
+        <input t-ref="this.input"
+            class="o_input"
+            type="text"
+            autocomplete="off"
+            t-att-placeholder="this.props.placeholder"
+            t-att-value="this.props.record.data[this.props.name] or ''"
+            t-on-keydown="(ev) => this.onKeydown(ev)"
+            t-on-change="(ev) => this.onChange(ev)"/>
+    </t>
+</templates>

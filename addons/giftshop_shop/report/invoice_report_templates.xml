@@ -9,6 +9,20 @@
                 <span t-field="line.giftshop_discount_fixed"/>
             </div>
         </xpath>
+        <xpath expr="//div[@id='total']" position="before">
+            <div t-if="o.giftshop_discount_amount" class="row">
+                <div class="col-6 offset-6">
+                    <table class="table table-borderless ms-auto w-auto">
+                        <tr>
+                            <td>Discount</td>
+                            <td class="text-end">
+                                <span t-field="o.giftshop_discount_amount"/>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </xpath>
         <xpath expr="//div[@name='comment']" position="after">
             <div t-if="o.company_id.giftshop_seal_on_invoice and (o.company_id.giftshop_stamp or o.company_id.giftshop_signature)"
                  class="row mt-4 avoid-page-break-inside">

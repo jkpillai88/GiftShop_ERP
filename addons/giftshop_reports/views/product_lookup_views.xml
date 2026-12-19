@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_giftshop_product_lookup_form" model="ir.ui.view">
+        <field name="name">giftshop.product.lookup.form</field>
+        <field name="model">giftshop.product.lookup</field>
+        <field name="arch" type="xml">
+            <form string="Scan Product">
+                <header>
+                    <button name="action_lookup" type="object" string="Search" class="btn-primary"/>
+                    <button name="action_clear" type="object" string="Clear"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="barcode" widget="giftshop_scan_barcode" placeholder="Scan or type a barcode"/>
+                        </group>
+                    </group>
+                    <group string="Product" invisible="not product_id">
+                        <group>
+                            <field name="product_name"/>
+                            <field name="default_code"/>
+                            <field name="found_barcode"/>
+                            <field name="categ_name"/>
+                        </group>
+                        <group>
+                            <field name="list_price"/>
+                            <field name="qty_available"/>
+                            <field name="uom_name"/>
+                            <field name="product_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="message" nolabel="1" readonly="1" invisible="not message"/>
+                    <p class="text-muted">
+                        Scan a barcode to show the product. This screen does not add the product to a sale.
+                    </p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_giftshop_product_lookup" model="ir.actions.act_window">
+        <field name="name">Scan Product</field>
+        <field name="res_model">giftshop.product.lookup</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem id="menu_giftshop_product_lookup_stock"
+        name="Scan Product"
+        parent="stock.menu_stock_inventory_control"
+        action="action_giftshop_product_lookup"
+        sequence="15"
+        groups="stock.group_stock_user"/>
+
+    <menuitem id="menu_giftshop_product_lookup_sale"
+        name="Scan Product"
+        parent="sale.product_menu_catalog"
+        action="action_giftshop_product_lookup"
+        sequence="15"
+        groups="sales_team.group_sale_salesman,point_of_sale.group_pos_user"/>
+</odoo>

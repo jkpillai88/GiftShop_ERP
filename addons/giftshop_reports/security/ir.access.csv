@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_giftshop_product_lookup_stock,product.lookup.stock,giftshop.product.lookup,stock.group_stock_user,crud,
+access_giftshop_product_lookup_pos,product.lookup.pos,giftshop.product.lookup,point_of_sale.group_pos_user,crud,
+access_giftshop_product_lookup_sale,product.lookup.sale,giftshop.product.lookup,sales_team.group_sale_salesman,crud,
+access_giftshop_product_lookup_company,product.lookup.company,giftshop.product.lookup,,crud,"[('company_id', 'in', company_ids)]"
+access_giftshop_profit_wizard_manager,profit.wizard.manager,giftshop.profit.report.wizard,sales_team.group_sale_manager,crud,
+access_giftshop_profit_line_manager,profit.line.manager,giftshop.profit.report.line,sales_team.group_sale_manager,crud,
+access_giftshop_profit_wizard_company,profit.wizard.company,giftshop.profit.report.wizard,,crud,"[('company_id', 'in', company_ids)]"
+access_giftshop_profit_line_company,profit.line.company,giftshop.profit.report.line,,crud,"[('company_id', 'in', company_ids)]"

@@ -6,10 +6,16 @@
         <field name="inherit_id" ref="account.view_move_form"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='invoice_line_ids']/list//field[@name='discount']" position="after">
-                <field name="giftshop_discount_fixed" optional="show"/>
+                <field name="giftshop_discount_fixed" optional="show" readonly="parent.giftshop_discount_amount and not parent.giftshop_discount_from_sale"/>
             </xpath>
             <xpath expr="//field[@name='invoice_line_ids']/form//field[@name='discount']" position="after">
-                <field name="giftshop_discount_fixed"/>
+                <field name="giftshop_discount_fixed" readonly="parent.giftshop_discount_amount and not parent.giftshop_discount_from_sale"/>
+            </xpath>
+            <xpath expr="//field[@name='tax_totals']" position="before">
+                <field name="giftshop_discount_from_sale" invisible="1"/>
+                <field name="giftshop_discount_amount"
+                       readonly="state != 'draft' or giftshop_discount_from_sale"
+                       invisible="move_type not in ('out_invoice', 'out_refund')"/>
             </xpath>
         </field>
     </record>

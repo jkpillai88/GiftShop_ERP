@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_profit_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="doc"/>
+            <t t-set="ready" t-value="doc._ensure_lines()"/>
+            <div class="page">
+                <h2>Product Profit</h2>
+                <p>
+                    <span t-field="doc.company_id"/>
+                    <span> from </span>
+                    <span t-field="doc.date_from"/>
+                    <span> to </span>
+                    <span t-field="doc.date_to"/>
+                </p>
+                <table class="table table-sm o_main_table">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Product</th>
+                            <th class="text-end">Quantity</th>
+                            <th class="text-end">Discount</th>
+                            <th class="text-end">Net Sales</th>
+                            <th class="text-end">Cost</th>
+                            <th class="text-end">Profit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="doc.line_ids" t-as="line">
+                            <td><span t-out="line.default_code or ''"/></td>
+                            <td>
+                                <t t-if="line.kind == 'total'">
+                                    <strong t-out="line.name"/>
+                                </t>
+                                <t t-else="">
+                                    <span t-out="line.name"/>
+                                </t>
+                            </td>
+                            <td class="text-end"><span t-field="line.quantity"/></td>
+                            <td class="text-end"><span t-field="line.discount_amount"/></td>
+                            <td class="text-end"><span t-field="line.sales_amount"/></td>
+                            <td class="text-end"><span t-field="line.cost_amount"/></td>
+                            <td class="text-end"><span t-field="line.profit_amount"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="text-muted">
+                    Profit is net sales after discount, minus cost. Landed cost is included once it has updated the product cost.
+                </p>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_profit">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="giftshop_reports.report_profit_document" t-lang="doc.env.lang"/>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_profit" model="ir.actions.report">
+        <field name="name">Product Profit</field>
+        <field name="model">giftshop.profit.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">giftshop_reports.report_profit</field>
+        <field name="print_report_name">'Product Profit - %s' % (object.company_id.name)</field>
+        <field name="group_ids" eval="[(4, ref('sales_team.group_sale_manager'))]"/>
+    </record>
+</odoo>

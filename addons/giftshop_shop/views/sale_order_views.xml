@@ -6,11 +6,14 @@
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='order_line']/list//field[@name='discount']" position="after">
-                <field name="giftshop_discount_fixed" optional="show" readonly="qty_invoiced &gt; 0"/>
+                <field name="giftshop_discount_fixed" optional="show" readonly="qty_invoiced &gt; 0 or parent.giftshop_discount_amount"/>
             </xpath>
             <xpath expr="//field[@name='order_line']/form//div[@name='discount']" position="after">
                 <label for="giftshop_discount_fixed"/>
-                <field name="giftshop_discount_fixed" readonly="qty_invoiced &gt; 0"/>
+                <field name="giftshop_discount_fixed" readonly="qty_invoiced &gt; 0 or parent.giftshop_discount_amount"/>
+            </xpath>
+            <xpath expr="//group[@name='sale_total']/field[@name='tax_totals']" position="before">
+                <field name="giftshop_discount_amount" readonly="state not in ('draft', 'sent') or locked"/>
             </xpath>
             <xpath expr="//page[@name='other_information']//group[@name='sales_person']" position="inside">
                 <field name="giftshop_commission_amount"/>

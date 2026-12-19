@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_giftshop_profit_report_wizard_form" model="ir.ui.view">
+        <field name="name">giftshop.profit.report.wizard.form</field>
+        <field name="model">giftshop.profit.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Product Profit">
+                <header>
+                    <button name="action_view" type="object" string="View" class="btn-primary"/>
+                    <button name="action_print" type="object" string="Print"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                        <group>
+                            <field name="sales_total"/>
+                            <field name="discount_total"/>
+                            <field name="cost_total"/>
+                            <field name="profit_total"/>
+                        </group>
+                    </group>
+                    <field name="line_ids" readonly="1">
+                        <list create="false" edit="false" delete="false" decoration-bf="kind == 'total'">
+                            <field name="kind" column_invisible="1"/>
+                            <field name="default_code"/>
+                            <field name="name"/>
+                            <field name="quantity"/>
+                            <field name="discount_amount"/>
+                            <field name="sales_amount"/>
+                            <field name="cost_amount"/>
+                            <field name="profit_amount"/>
+                            <field name="currency_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                    <p class="text-muted">
+                        Confirmed sales and POS orders for the selected dates.
+                        Cost uses the sale or POS cost. After landed costs are validated, later sales use the updated product cost.
+                        Profit is net sales after discount, minus cost.
+                    </p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_giftshop_profit_report" model="ir.actions.act_window">
+        <field name="name">Product Profit</field>
+        <field name="res_model">giftshop.profit.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem id="menu_giftshop_profit_report"
+        name="Product Profit"
+        parent="sale.menu_sale_report"
+        action="action_giftshop_profit_report"
+        sequence="40"
+        groups="sales_team.group_sale_manager"/>
+</odoo>
